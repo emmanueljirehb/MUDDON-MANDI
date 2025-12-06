@@ -10,7 +10,7 @@ from pydantic import AnyUrl, Field
 import readabilipy
 from pathlib import Path
 
-TOKEN = "<generated_token>"
+TOKEN = "<e871e600ccd1>"
 MY_NUMBER = "917893041447"  # Insert your number {91}{Your number}
 
 
@@ -228,3 +228,14 @@ if __name__ == "__main__":
     import asyncio
 
     asyncio.run(main())
+
+@mcp.tool(description=ResumeToolDescription.model_dump_json())
+async def resume() -> str:
+    try:
+        resume_path = Path("resume.md")  # <-- put your resume.md file here
+        if not resume_path.exists():
+            return "<error>Resume file not found</error>"
+        return resume_path.read_text(encoding="utf-8")
+    except Exception as e:
+        return f"<error>Failed to read resume: {e}</error>"
+
