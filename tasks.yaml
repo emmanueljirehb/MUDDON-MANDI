@@ -1,0 +1,57 @@
+research_sources:
+  description: >
+    Research the given claim/topic: {input_content} from the source type: {source_type}.
+    Gather information from multiple reliable sources to build a comprehensive knowledge base.
+    Focus on finding authoritative sources, official statements, and credible news outlets.
+    If source_type is 'url', extract content from the provided website.
+    If source_type is 'youtube', extract transcript and key information from the video.
+    If source_type is 'claim', search for information related to the claim.
+  expected_output: >
+    A comprehensive research report containing:
+    - List of sources found (with URLs and credibility assessment)
+    - Key information extracted from each source
+    - Relevant quotes and data points
+    - Context and background information
+    - Potential counterarguments or alternative viewpoints
+  agent: web_researcher
+  tools:
+    - web_search_tool
+    - website_content_tool
+    - youtube_transcript_tool
+
+analyze_content:
+  description: >
+    Analyze the researched content and extract key factual claims that can be verified.
+    Process the information from the research phase and identify:
+    - Main claims or statements to be fact-checked
+    - Supporting evidence for each claim
+    - Potential red flags or inconsistencies
+    - Context that might affect the interpretation
+    Focus on the original input: {input_content} of type: {source_type}
+  expected_output: >
+    A detailed content analysis report containing:
+    - List of specific factual claims identified
+    - Evidence supporting or contradicting each claim
+    - Assessment of source credibility and potential bias
+    - Key context that affects claim interpretation
+    - Recommendations for further verification needed
+  agent: content_analyzer
+  context: [research_sources]
+
+verify_facts:
+  description: >
+    Conduct thorough fact-checking of the identified claims using the researched information.
+    Cross-reference multiple sources and provide a final verification assessment.
+    For the input: {input_content} from source type: {source_type}, determine the accuracy
+    of claims and provide evidence-based conclusions.
+  expected_output: >
+    A comprehensive fact-check report with:
+    - Overall fact-check rating (True/False/Partially True/Misleading/Unverifiable)
+    - Detailed explanation for each claim assessed
+    - Evidence supporting the fact-check conclusion
+    - Source citations for all claims
+    - Confidence level for each assessment
+    - Summary of findings with key takeaways
+    - Recommendations for readers
+  agent: fact_checker
+  context: [research_sources, analyze_content]
